@@ -1,0 +1,15 @@
+.env*
+
+Dockerfile*
+
+venv*/
+
+logs*/
+
+__pycache__*/
+
+.gitignore
+
+.git/
+
+.gitignore

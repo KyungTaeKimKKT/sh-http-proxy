@@ -1,0 +1,10 @@
+services:
+  fastapi:
+    image: shinwoohipo/http-proxy:0.1.0
+    build:
+      context: .
+      dockerfile: ./Dockerfile.slim.multistage
+
+
+
+

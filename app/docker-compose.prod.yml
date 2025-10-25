@@ -1,0 +1,14 @@
+services:
+  fastapi:
+    image: shinwoohipo/sh-intranet-fastapi:0.6.0
+    container_name: fastapi
+    # command: uvicorn main:app --host 0.0.0.0 --port 9997
+    command: >
+      gunicorn -k uvicorn.workers.UvicornWorker main:app
+      --workers 4 --bind 0.0.0.0:9997
+    
+    env_file:
+      - .env.dev
+
+    ports:
+    - "9997:9997"
