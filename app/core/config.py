@@ -18,12 +18,8 @@ def get_env(key, default=None):
     if not LOCAL_ENV_LOADED:
         return os.environ.get(key, default)
     else:
-        return os.environ.get(key, default) or dotenv.get_key(env_path, key)
+        return os.environ.get(key) or dotenv.get_key(env_path, key) or default or dotenv.get_key(env_path, key)
 
-# from core.setting_log import setup_logging  # setup_logging 함수 임포트
-# import traceback, logging
-# setup_logging( __name__)
-# logger = logging.getLogger(__name__)
 import traceback
 
 class Settings:

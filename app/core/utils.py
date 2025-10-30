@@ -2,10 +2,7 @@ from __future__ import annotations
 from typing import Optional, TYPE_CHECKING
 from datetime import datetime
 import json
-# from core.setting_log import setup_logging  # setup_logging 함수 임포트
-# import traceback, logging
-# setup_logging( __name__)
-# logger = logging.getLogger(__name__)
+
 
 if TYPE_CHECKING:
     from fastapi import Request
@@ -22,11 +19,19 @@ def get_client_ip(request: Request) -> str:
     return ip
 
 
-def print_log(app_name: str="", func_name: str="", msg: dict|str|list|tuple|set|int|float|bool|None ={}) -> None:
-    ts = datetime.now().isoformat()
-    print ( json.dumps({
-        "app_name": app_name,
-        "func_name": func_name,
-        "timestamp": ts,
-        "message": msg
-    }, ensure_ascii=False) )
+# def print_log(app_name: str="", func_name: str="", msg: dict|str|list|tuple|set|int|float|bool|None ={}) -> None:
+#     ts = datetime.now().isoformat()
+#     print ( json.dumps({
+#         "app_name": app_name,
+#         "func_name": func_name,
+#         "timestamp": ts,
+#         "message": msg
+#     }, ensure_ascii=False, indent=4) )
+
+def print_log(**kwargs):
+    def default(o):
+        try:
+            return str(o)
+        except Exception:
+            return "<unserializable>"
+    print(json.dumps(kwargs, ensure_ascii=False, default=default, indent=4))

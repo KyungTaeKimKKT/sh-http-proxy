@@ -1,9 +1,6 @@
 from fastapi import Request
 from urllib.parse import urlparse, urlencode
 
-# import logging, traceback
-# logger = logging.getLogger(__name__)
-
 from core.utils import print_log
 
 app_name = __name__
